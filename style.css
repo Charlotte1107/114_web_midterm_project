@@ -1,0 +1,839 @@
+/* =========
+   基本主題變數（淺色）
+   ========= */
+:root {
+  --c-bg: #f5f5f2;
+  --c-bg-alt: #ffffff;
+  --c-primary: #22352f;        /* 深綠 */
+  --c-primary-light: #314b42;  /* 稍亮一點的綠 */
+  --c-accent: #c9a063;         /* 金色 */
+  --c-text: #222222;
+  --c-text-muted: #6c757d;
+  --c-border-soft: #deded7;
+  --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.08);
+  --radius-lg: 20px;
+}
+
+/* =========
+   深色模式：覆蓋變數
+   ========= */
+body.dark-mode {
+  --c-bg: #101412;
+  --c-bg-alt: #171c19;
+  --c-primary: #dbc8a0;
+  --c-primary-light: #f4e5be;
+  --c-accent: #b89c5a;
+  --c-text: #f5f5f2;
+  --c-text-muted: #a7b0a5;
+  --c-border-soft: #283129;
+  --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* =========
+   全站基礎樣式
+   ========= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.6;
+}
+
+/* 捲動時 header 微透明 */
+.main-header {
+  background-color: rgba(245, 245, 242, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+/* 深色模式下 header */
+body.dark-mode .main-header {
+  background-color: rgba(16, 20, 18, 0.95);
+}
+
+/* 標題字型 */
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: "Noto Serif TC", "Noto Sans TC", serif;
+  letter-spacing: 0.08em;
+}
+
+/* =========
+   Navbar
+   ========= */
+.navbar-brand {
+  color: var(--c-primary);
+  text-transform: uppercase;
+  font-size: 1.1rem;
+}
+
+.navbar-brand:hover {
+  color: var(--c-primary-light);
+}
+
+.navbar .nav-link {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  padding-inline: 0.75rem;
+  position: relative;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--c-accent),
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease-out;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--c-primary);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link:focus::after {
+  transform: scaleX(1);
+}
+
+/* =========
+   Hero / Intro 區
+   ========= */
+#intro {
+  background: radial-gradient(circle at top left, #ffffff 0, #f4f0e6 40%, var(--c-bg) 100%);
+}
+
+#intro .lead {
+  color: var(--c-text-muted);
+}
+
+#btnStartOrder {
+  padding-inline: 2rem;
+  border-radius: 999px;
+}
+
+/* Hero 圓形圖片 + 關於我們文字 */
+.hero-image-wrapper {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  padding: 10px;
+  background: radial-gradient(circle, #f4e5be 0, #d6c08a 40%, #22352f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hero-image-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.intro-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.intro-text {
+  font-size: 0.9rem;
+  color: var(--c-text-muted);
+}
+
+/* =========
+   按鈕樣式（套用 Bootstrap class 但改顏色）
+   ========= */
+.btn-primary {
+  background-color: var(--c-primary);
+  border-color: var(--c-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--c-primary-light);
+  border-color: var(--c-primary-light);
+}
+
+/* 金色邊框按鈕（深色模式切換也用這個） */
+.btn-outline-accent {
+  color: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+.btn-outline-accent:hover,
+.btn-outline-accent:focus {
+  background-color: var(--c-accent);
+  color: #1b1b1b;
+}
+
+/* 確認訂單按鈕偏綠金色 */
+.btn-success {
+  background-color: var(--c-primary);
+  border-color: var(--c-primary);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background-color: var(--c-primary-light);
+  border-color: var(--c-primary-light);
+}
+
+/* 深色模式切換按鈕細節 */
+.theme-toggle-btn {
+  border-radius: 999px;
+  font-size: 0.85rem;
+  padding-inline: 0.9rem;
+}
+
+/* =========
+   飲料菜單區
+   ========= */
+#menu {
+  background-color: var(--c-bg-alt);
+}
+
+#menu h2 {
+  border-left: 4px solid var(--c-accent);
+  padding-left: 0.75rem;
+}
+
+/* 搜尋框略微圓角 */
+#searchInput {
+  border-radius: 999px;
+  max-width: 220px;
+}
+
+/* 飲料卡片 */
+.card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--c-border-soft);
+  box-shadow: var(--shadow-soft);
+  background-color: var(--c-bg-alt);
+  overflow: hidden;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-text {
+  font-size: 0.9rem;
+}
+
+/* 卡片上方細金色線 */
+.card::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--c-accent),
+    transparent
+  );
+}
+
+/* 深色模式下卡片 */
+body.dark-mode .card {
+  background-color: var(--c-bg-alt);
+  border-color: var(--c-border-soft);
+}
+
+/* =========
+   訂單區（購物車 + 表單）
+   ========= */
+#order {
+  background-color: var(--c-bg);
+  border-top: 1px solid var(--c-border-soft);
+  border-bottom: 1px solid var(--c-border-soft);
+}
+
+#order h2 {
+  border-left: 4px solid var(--c-accent);
+  padding-left: 0.75rem;
+}
+
+.table {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.table thead {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+body.dark-mode .table thead {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  --bs-table-bg-type: rgba(0, 0, 0, 0.01);
+}
+
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
+  --bs-table-bg-type: rgba(255, 255, 255, 0.03);
+}
+
+#cartTotal {
+  font-size: 1.1rem;
+}
+
+/* 表單欄位 */
+.form-control,
+.form-select,
+.form-check-input {
+  border-radius: 999px;
+  border-color: var(--c-border-soft);
+}
+
+textarea.form-control {
+  border-radius: 16px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 0.15rem rgba(201, 160, 99, 0.25);
+}
+
+/* 深色模式下表單 */
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #1c201d;
+  color: var(--c-text);
+  border-color: var(--c-border-soft);
+}
+
+body.dark-mode .form-control::placeholder,
+body.dark-mode .form-select {
+  color: var(--c-text-muted);
+}
+
+/* HTML5 驗證錯誤訊息顏色微調 */
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+  border-color: #c66b6b;
+}
+
+/* =========
+   取餐時間 Modal / 公告 Modal / 飲料介紹 Modal
+   ========= */
+.time-modal,
+.notice-modal,
+.drink-modal {
+  border-radius: 20px;
+}
+
+.time-option-list .list-group-item {
+  text-align: center;
+  font-size: 1.05rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.time-option-list .list-group-item.active {
+  background-color: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+}
+
+/* =========
+   深色模式：Modal（時間 / 公告 / 飲料介紹）顏色調整
+   ========= */
+body.dark-mode .modal-content.time-modal,
+body.dark-mode .modal-content.notice-modal,
+body.dark-mode .modal-content.drink-modal {
+  background-color: #181d1a;     /* 深色底 */
+  color: #f5f0e6;                /* 主要文字變亮 */
+}
+
+/* 標題、段落、列表都變亮一點 */
+body.dark-mode .modal-content.drink-modal h5,
+body.dark-mode .modal-content.drink-modal p,
+body.dark-mode .modal-content.drink-modal li {
+  color: #f5f0e6;
+}
+
+/* 飲料介紹裡比較淡的說明文字 */
+body.dark-mode .modal-content.drink-modal .text-muted {
+  color: #d4cab9 !important;
+}
+
+/* 公告 Modal 裡的小字也一起調整 */
+body.dark-mode .modal-content.notice-modal p,
+body.dark-mode .modal-content.notice-modal li {
+  color: #f5f0e6;
+}
+
+/* Modal 裡的關閉按鈕，讓它在深色底也看得清楚 */
+body.dark-mode .modal-content .btn-close {
+  filter: invert(1);  /* 變成白色的小叉叉 */
+}
+
+/* =========
+   深色模式下的一些補充
+   ========= */
+body.dark-mode {
+  color: var(--c-text);
+}
+
+body.dark-mode .navbar-brand,
+body.dark-mode .nav-link {
+  color: var(--c-text-muted);
+}
+
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link:focus {
+  color: var(--c-primary);
+}
+
+body.dark-mode footer {
+  border-top-color: var(--c-border-soft);
+}
+
+/* =========
+   Footer（基礎）
+   ========= */
+footer {
+  border-top: 1px solid var(--c-border-soft);
+  background-color: var(--c-bg-alt);
+}
+
+/* =========
+   RWD 小調整
+   ========= */
+@media (max-width: 576px) {
+  #intro {
+    text-align: center;
+  }
+
+  #btnStartOrder {
+    width: 100%;
+  }
+
+  .navbar .nav-link::after {
+    display: none; /* 小螢幕就不畫線，避免擠在一起 */
+  }
+
+  .hero-image-wrapper {
+    margin-top: 1.5rem;
+  }
+}
+
+/* =========
+   深色模式：Hero 區塊修正，讓字清楚
+   ========= */
+body.dark-mode #intro {
+  /* 深色模式時，改成比較暗的漸層 */
+  background: radial-gradient(
+    circle at top left,
+    #2b312c 0,
+    #171c19 45%,
+    #101412 100%
+  );
+}
+
+body.dark-mode #intro h1 {
+  color: #f7f3e9;               /* 比較亮的米白 */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #intro .lead {
+  color: #e0d7c7;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode #btnStartOrder {
+  background-color: #e7d0a0;
+  border-color: #e7d0a0;
+  color: #2b261a;
+}
+
+body.dark-mode #btnStartOrder:hover {
+  background-color: #f0d9a7;
+  border-color: #f0d9a7;
+}
+
+/* =========
+   深色模式：飲料菜單 & 卡片文字變亮
+   ========= */
+
+/* 整個菜單區背景再調暗一點 */
+body.dark-mode #menu {
+  background-color: #101412;
+}
+
+/* 標題變成比較亮的金白色 */
+body.dark-mode #menu h2 {
+  color: #f3e7cf;
+}
+
+/* 卡片底色、邊框、文字 */
+body.dark-mode .card {
+  background-color: #181d1a;
+  border-color: #3a433a;
+}
+
+/* 飲料名稱 */
+body.dark-mode .card-title {
+  color: #f7f3e9;
+}
+
+/* 價格、描述文字 */
+body.dark-mode .card-text {
+  color: #d4cab9;
+}
+
+/* 甜度 / 冰塊選單裡的字 */
+body.dark-mode .card .form-select {
+  background-color: #202522;
+  color: #f5f0e6;
+  border-color: #3a433a;
+}
+
+/* 搜尋框的文字 & placeholder */
+body.dark-mode #searchInput {
+  background-color: #202522;
+  color: #f5f0e6;
+  border-color: #3a433a;
+}
+
+body.dark-mode #searchInput::placeholder {
+  color: #8f998f;
+}
+
+/* =========
+   深色模式補強：避免文字看不到
+   ========= */
+body.dark-mode .bg-light,
+body.dark-mode .bg-body-tertiary {
+  background-color: #171c19 !important;
+  color: var(--c-text);
+}
+
+body.dark-mode {
+  background-color: #101412;
+  color: var(--c-text);
+}
+
+body.dark-mode .table,
+body.dark-mode .table td,
+body.dark-mode .table th {
+  color: var(--c-text);
+}
+
+body.dark-mode .alert {
+  background-color: #222825;
+  color: var(--c-text);
+  border-color: var(--c-border-soft);
+}
+
+body.dark-mode .text-muted {
+  color: var(--c-text-muted) !important;
+}
+
+body.dark-mode footer {
+  background-color: #171c19;
+  color: var(--c-text-muted);
+}
+
+/* 飲料卡片 hover 動畫 */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+/* 按鈕 hover / active 動畫 */
+.btn {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* =========
+   深色模式：線上訂餐表格強制深色
+   ========= */
+body.dark-mode #order .table {
+  /* 改 Bootstrap table 的顏色變數 */
+  --bs-table-color: #f5f0e6;
+  --bs-table-bg: #181d1a;
+  --bs-table-border-color: #3a433a;
+  --bs-table-striped-bg: #202522;
+  --bs-table-hover-bg: #232824;
+}
+
+/* 表頭背景 + 文字顏色 */
+body.dark-mode #order .table thead {
+  background-color: #202522 !important;
+}
+
+body.dark-mode #order .table th,
+body.dark-mode #order .table td {
+  color: #f5f0e6 !important;
+  border-color: #3a433a !important;
+}
+
+/* 總金額那一列也一起調整 */
+body.dark-mode #order tfoot td {
+  background-color: #181d1a;
+}
+
+/* =========
+   Footer 簡易聯絡資訊
+   ========= */
+.site-footer {
+  background-color: var(--c-bg-alt);
+  border-top: 1px solid var(--c-border-soft);
+  color: var(--c-text);
+}
+
+.footer-contact-icon {
+  font-size: 1.1rem;
+  color: var(--c-accent);
+}
+
+/* 圓形社群 icon */
+.footer-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--c-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+.footer-icon-circle:hover {
+  background-color: var(--c-accent);
+  color: #1b1b1b;
+}
+
+.footer-copy {
+  color: var(--c-text-muted);
+}
+
+/* 深色模式下 footer 稍微變暗一點 */
+body.dark-mode .site-footer {
+  background-color: #171c19;
+  border-top-color: var(--c-border-soft);
+  color: var(--c-text);
+}
+
+body.dark-mode .footer-copy {
+  color: var(--c-text-muted);
+}
+
+/* =========
+   Footer 文字連結顏色（電話 / Email）
+   ========= */
+.site-footer a:not(.footer-icon-circle) {
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.site-footer a:not(.footer-icon-circle):hover {
+  color: var(--c-accent);
+  text-decoration: underline;
+}
+
+/* 深色模式下一樣規則 */
+body.dark-mode .site-footer a:not(.footer-icon-circle) {
+  color: var(--c-text);
+}
+
+body.dark-mode .site-footer a:not(.footer-icon-circle):hover {
+  color: var(--c-accent);
+}
+
+
+/* =========
+   訂購小提醒區塊
+   ========= */
+.order-tips {
+  padding-left: 1.1rem;
+}
+
+.order-tips li {
+  margin-bottom: 0.2rem;
+}
+
+/* =========
+   門市資訊區塊
+   ========= */
+#stores h2 {
+  border-left: 4px solid var(--c-accent);
+  padding-left: 0.75rem;
+}
+
+.store-card .store-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+body.dark-mode .store-card .store-tag {
+  background-color: #202522;
+  color: var(--c-text);
+}
+
+/* =========
+   按鈕連結（公告事項那個）色系調整
+   ========= */
+.btn-link {
+  color: var(--c-primary);         
+  text-decoration: underline;       
+  text-underline-offset: 2px;
+}
+
+.btn-link:hover,
+.btn-link:focus {
+  color: var(--c-accent);  /* 滑過去變金色 */
+}
+
+/* 深色模式下也套一樣的色系 */
+body.dark-mode .btn-link {
+  color: var(--c-primary-light);
+}
+
+body.dark-mode .btn-link:hover,
+body.dark-mode .btn-link:focus {
+  color: var(--c-accent);
+}
+
+/* =========
+   付款方式 / 勾選框 顏色統一
+   ========= */
+
+/* 讓 radio / checkbox 用主題顏色 */
+.form-check-input {
+  accent-color: var(--c-primary); 
+}
+
+/* 被勾選時的圈圈顏色 */
+.form-check-input:checked {
+  background-color: var(--c-primary);
+  border-color: var(--c-primary);
+}
+
+/* 聚焦時外圈的陰影，不要藍色 */
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.15rem rgba(201, 160, 99, 0.35);
+}
+
+/* 被勾選的文字不要變藍色，改成主題綠 */
+.form-check-input:checked + .form-check-label {
+  color: var(--c-primary);
+}
+
+/* 深色模式下，文字亮一點 */
+body.dark-mode .form-check-input:checked + .form-check-label {
+  color: var(--c-primary-light);
+}
+
+/* =========
+   深色模式：門市資訊區塊補強
+   ========= */
+
+body.dark-mode #stores {
+  background-color: #101412; /* 整段背景跟其他深色區塊一致 */
+}
+
+/* card 或 store-card兩種都顧到 */
+body.dark-mode #stores .card,
+body.dark-mode #stores .store-card {
+  background-color: #181d1a;
+  border-color: #3a433a;
+  color: #f5f0e6;
+}
+
+/* 卡片裡的標題 / 文字全部調亮 */
+body.dark-mode #stores .card h5,
+body.dark-mode #stores .store-card h5,
+body.dark-mode #stores p,
+body.dark-mode #stores li,
+body.dark-mode #stores .text-muted {
+  color: #f5f0e6 !important;
+}
+
+/* 小小的灰字描述偏淺一點 */
+body.dark-mode #stores .store-note,
+body.dark-mode #stores .store-area {
+  color: #a7b0a5 !important;
+}
+
+/* 統一 .btn-outline-secondary 顏色風格，避免跑出藍色 */
+.btn-outline-secondary {
+  border-color: var(--c-border-soft);
+  color: var(--c-text);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus,
+.btn-outline-secondary:active,
+.btn-outline-secondary.active,
+.btn-check:checked + .btn-outline-secondary,
+.btn-check:active + .btn-outline-secondary {
+  background-color: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+  box-shadow: 0 0 0 0.15rem rgba(201, 160, 99, 0.35);
+}
+
+/* 線上訂餐表格：品項欄位不要斷行 */
+#order table td:first-child,
+#order table th:first-child {
+  white-space: nowrap;
+}

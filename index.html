@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>清涼一夏飲料店線上訂餐系統</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="border-bottom sticky-top main-header">
+    <nav class="navbar navbar-expand-lg container">
+      <a class="navbar-brand fw-bold" href="#" data-i18n="nav_brand">清涼一夏飲料店</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="#intro" data-i18n="nav_about">關於我們</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#menu" data-i18n="nav_menu">飲料菜單</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#stores" data-i18n="nav_stores">門市資訊</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#order" data-i18n="nav_order">線上訂餐</a>
+          </li>
+        </ul>
+
+        <!-- 深色模式切換 -->
+        <button
+          id="themeToggle"
+          type="button"
+          class="btn btn-outline-accent btn-sm ms-lg-3 mt-2 mt-lg-0 theme-toggle-btn"
+        >
+          深色
+        </button>
+
+        <!-- 英文模式切換 -->
+        <button
+          id="langToggle"
+          type="button"
+          class="btn btn-outline-accent btn-sm ms-2 mt-2 mt-lg-0 theme-toggle-btn"
+        >
+          EN
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / 關於我們 -->
+    <section id="intro" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-7">
+            <h1 class="display-5 fw-bold">清涼一夏，線上先點不用等</h1>
+            <p class="lead">
+              自選甜度與冰塊，現點現做。線上預訂，到店取餐更輕鬆。
+            </p>
+            <button id="btnStartOrder" class="btn btn-primary btn-lg">
+              開始訂購
+            </button>
+          </div>
+          <div class="col-md-5 d-none d-md-flex justify-content-md-end">
+            <div class="hero-image-wrapper">
+              <img
+                src="assets/drinks/hero.png"
+                alt="飲料店示意圖"
+                class="hero-image-circle"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- 關於我們三小塊介紹 -->
+        <div class="row mt-4 g-3">
+          <div class="col-md-4">
+            <h5 class="intro-subtitle">品牌理念</h5>
+            <p class="intro-text">
+              以「少一點負擔、多一點清爽」為核心，提供多種糖度與冰塊選擇，
+              讓每一杯飲品都能喝出自己的黃金比例。
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h5 class="intro-subtitle">嚴選茶葉與食材</h5>
+            <p class="intro-text">
+              每日現煮茶湯，選用通過檢驗的茶葉與鮮奶，搭配當季水果與手作糖漿，
+              呈現層次豐富又順口的風味。
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h5 class="intro-subtitle">線上點單更輕鬆</h5>
+            <p class="intro-text">
+              支援外帶自取與指定區域外送，手機先點、到店免排隊，
+              系統即時計算金額與取餐時間，點餐流程一目了然。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 飲料陳列 / 菜單區 -->
+    <section id="menu" class="py-5">
+      <div class="container">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="fw-bold" data-i18n="section_menu_title">人氣飲料菜單</h2>
+          <input
+            type="search"
+            id="searchInput"
+            class="form-control w-auto"
+            placeholder="搜尋飲料名稱"
+          />
+        </header>
+
+        <div id="drinkList" class="row g-4">
+          <!-- JavaScript 動態插入飲料卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 門市資訊 -->
+    <section id="stores" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="fw-bold mb-4" data-i18n="section_stores_title">門市資訊</h2>
+        <div class="row g-4">
+          <!-- 台中車站店 -->
+          <div class="col-md-4">
+            <article class="card h-100 store-card">
+              <div class="card-body">
+                <h5 class="card-title mb-1">台中車站店</h5>
+                <p class="mb-1 small text-muted">中區｜鄰近台中車站</p>
+                <p class="mb-1">
+                  地址：台中市中區中山路 100 號<br />
+                  電話：(04) 1234-5678
+                </p>
+                <p class="mb-2 small">營業時間：11:00 - 22:00</p>
+                <p class="mb-2">
+                  <span class="store-tag">外送服務區域：中區</span>
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm select-store-btn"
+                  data-store="station"
+                >
+                  選擇此門市做為取餐門市
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 一中街店 -->
+          <div class="col-md-4">
+            <article class="card h-100 store-card">
+              <div class="card-body">
+                <h5 class="card-title mb-1">一中街店</h5>
+                <p class="mb-1 small text-muted">北區｜靠近一中商圈</p>
+                <p class="mb-1">
+                  地址：台中市北區一中街 200 號<br />
+                  電話：(04) 2345-6789
+                </p>
+                <p class="mb-2 small">營業時間：11:00 - 22:00</p>
+                <p class="mb-2">
+                  <span class="store-tag">外送服務區域：北區</span>
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm select-store-btn"
+                  data-store="yizhong"
+                >
+                  選擇此門市做為取餐門市
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 逢甲夜市店 -->
+          <div class="col-md-4">
+            <article class="card h-100 store-card">
+              <div class="card-body">
+                <h5 class="card-title mb-1">逢甲夜市店</h5>
+                <p class="mb-1 small text-muted">西屯區｜逢甲商圈</p>
+                <p class="mb-1">
+                  地址：台中市西屯區福星路 300 號<br />
+                  電話：(04) 3456-7890
+                </p>
+                <p class="mb-2 small">營業時間：11:00 - 23:00</p>
+                <p class="mb-2">
+                  <span class="store-tag">外送服務區域：西屯區</span>
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm select-store-btn"
+                  data-store="fengjia"
+                >
+                  選擇此門市做為取餐門市
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- 線上訂餐區 -->
+    <section id="order" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="fw-bold mb-4" data-i18n="section_order_title">線上訂餐</h2>
+        <div class="row g-4">
+          <!-- 左：訂單內容 -->
+          <div class="col-md-6">
+            <h5 class="mb-3" data-i18n="order_current">目前訂單</h5>
+            <div class="table-responsive">
+              <table class="table table-striped align-middle">
+                <thead>
+                  <tr>
+                    <th>品項</th>
+                    <th>杯型</th>
+                    <th>甜度</th>
+                    <th>冰塊</th>
+                    <th>數量</th>
+                    <th>小計</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="cartBody">
+                  <!-- JS 動態插入 -->
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="5" class="text-end fw-bold">總金額：</td>
+                    <td id="cartTotal" class="fw-bold">0</td>
+                    <td>元</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p id="cartEmptyText" class="text-muted" data-i18n="label_cart_empty">
+              目前尚未加入任何飲料。
+            </p>
+
+            <h6 data-i18n="order_tips_title">訂購小提醒</h6>
+            <ul class="small text-muted">
+              <li data-i18n="order_tips_1">
+                請再確認甜度、冰塊與杯型是否正確。
+              </li>
+              <li data-i18n="order_tips_2">
+                若需大量訂購或改時，請直接聯繫門市人員。
+              </li>
+              <li data-i18n="order_tips_3">
+                實際取餐時間仍會依門市現場狀況調整。
+              </li>
+            </ul>
+          </div>
+
+          <!-- 右：顧客資料表單 -->
+          <div class="col-md-6">
+            <h5 class="mb-3" data-i18n="order_info_title">取餐資訊</h5>
+            <form id="orderForm" novalidate>
+              <div class="mb-3">
+                <label for="customerName" class="form-label" data-i18n="label_name">姓名*</label>
+                <input
+                  type="text"
+                  id="customerName"
+                  name="customerName"
+                  class="form-control"
+                  required
+                />
+                <div class="invalid-feedback">請輸入姓名。</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="customerPhone" class="form-label" data-i18n="label_phone">電話*</label>
+                <input
+                  type="tel"
+                  id="customerPhone"
+                  name="customerPhone"
+                  class="form-control"
+                  pattern="^09\\d{8}$"
+                  required
+                />
+                <div class="invalid-feedback">請輸入正確手機號碼（09開頭共10碼）。</div>
+              </div>
+
+              <!-- 取餐時間：顯示欄位 + Modal 選擇 -->
+              <div class="mb-3">
+                <label for="pickupTimeDisplay" class="form-label" data-i18n="label_pickup_time">取餐時間*</label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    id="pickupTimeDisplay"
+                    class="form-control"
+                    placeholder="請選擇取餐時間"
+                    readonly
+                  />
+                  <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    id="btnOpenTimeModal"
+                  >
+                    選擇
+                  </button>
+                </div>
+                
+                <select
+                  id="pickupTime"
+                  name="pickupTime"
+                  class="form-select d-none"
+                  required
+                >
+                  <option value="" disabled selected>請選擇取餐時間</option>
+                </select>
+                <div
+                  class="invalid-feedback"
+                  data-i18n="msg_pickupTime_hint"
+                >
+                  請選擇 11:00~22:00 的取餐時間。
+                </div>
+              </div>
+
+              <!-- 取餐方式：外帶自取 / 外送上門 -->
+              <div class="mb-3">
+                <span class="form-label d-block mb-1" data-i18n="label_pickup_type">取餐方式*</span>
+                <div class="btn-group w-100" role="group" id="pickupTypeGroup">
+                  <input
+                    type="radio"
+                    class="btn-check"
+                    name="pickupType"
+                    id="pickupSelf"
+                    value="self"
+                    checked
+                  />
+                  <label class="btn btn-outline-secondary" for="pickupSelf" data-i18n="pickup_self">
+                    外帶自取
+                  </label>
+
+                  <input
+                    type="radio"
+                    class="btn-check"
+                    name="pickupType"
+                    id="pickupDelivery"
+                    value="delivery"
+                  />
+                  <label class="btn btn-outline-secondary" for="pickupDelivery" data-i18n="pickup_delivery">
+                    外送上門
+                  </label>
+                </div>
+              </div>
+
+              <!-- 選門市 -->
+              <div class="mb-3">
+                <label for="storeSelect" class="form-label" data-i18n="label_store">取餐門市*</label>
+                <select
+                  id="storeSelect"
+                  name="storeSelect"
+                  class="form-select"
+                  required
+                >
+                  <option value="" disabled selected data-i18n="store_placeholder">
+                    請選擇門市
+                  </option>
+                  <option value="station">台中車站店（中區）</option>
+                  <option value="yizhong">一中街店（北區）</option>
+                  <option value="fengjia">逢甲夜市店（西屯）</option>
+                </select>
+              </div>
+
+              <!-- 外送地址 & 區域（只有選外送時才顯示） -->
+              <div class="mb-3 d-none" id="deliveryAddressGroup">
+                <label for="deliveryAddress" class="form-label" data-i18n="label_delivery_address">外送地址</label>
+                <input
+                  type="text"
+                  id="deliveryAddress"
+                  name="deliveryAddress"
+                  class="form-control"
+                  placeholder="請輸入外送地址"
+                />
+              </div>
+
+              <div class="mb-3 d-none" id="deliveryAreaGroup">
+                <label for="deliveryArea" class="form-label" data-i18n="label_delivery_area">外送區域</label>
+                <select
+                  id="deliveryArea"
+                  name="deliveryArea"
+                  class="form-select"
+                >
+                  <option value="" disabled selected>請選擇外送區域</option>
+                  <option value="central">中區</option>
+                  <option value="north">北區</option>
+                  <option value="xitun">西屯區</option>
+                </select>
+                <div class="form-text">外送僅提供門市所在區域附近。</div>
+              </div>
+
+              <div class="mb-3">
+                <span class="form-label d-block mb-1" data-i18n="label_payment">付款方式*</span>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="payment"
+                    id="payCash"
+                    value="cash"
+                    required
+                  />
+                  <label class="form-check-label" for="payCash" data-i18n="payment_cash">現金</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="payment"
+                    id="payCard"
+                    value="card"
+                    required
+                  />
+                  <label class="form-check-label" for="payCard" data-i18n="payment_card">刷卡</label>
+                </div>
+                <div
+                  class="invalid-feedback d-block"
+                  id="paymentError"
+                  data-i18n="payment_error"
+                >
+                  請選擇付款方式。
+                </div>
+              </div>
+
+              <!-- 公告事項同意 -->
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="agreeNotice"
+                  required
+                />
+                <label class="form-check-label" for="agreeNotice">
+                  <span data-i18n="label_notice_prefix">我已閱讀並同意</span>
+                  <button
+                    type="button"
+                    class="btn btn-link p-0 align-baseline"
+                    data-bs-toggle="modal"
+                    data-bs-target="#noticeModal"
+                    data-i18n="notice_link_text"
+                  >
+                    線上點餐公告事項
+                  </button>
+                </label>
+                <div class="invalid-feedback">請先閱讀並勾選同意事項。</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="note" class="form-label" data-i18n="label_note">備註</label>
+                <textarea
+                  id="note"
+                  name="note"
+                  rows="3"
+                  class="form-control"
+                  placeholder="例：少冰、不要珍珠、要塑膠袋…"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100" data-i18n="btn_submit">
+                送出訂單
+              </button>
+              <div id="orderResult" class="mt-3"></div>
+            </form>
+          </div> 
+        </div> 
+      </div> 
+    </section>
+
+  </main>
+
+  <!-- Footer：電話 / Email / LINE / IG -->
+  <footer class="site-footer">
+    <div class="container py-4">
+      <div class="row align-items-center gy-3">
+        <!-- 左邊：電話 + email -->
+        <div class="col-md-7">
+          <div
+            class="d-flex flex-column flex-md-row gap-3 text-center text-md-start justify-content-center justify-content-md-start"
+          >
+            <div
+              class="d-flex align-items-center gap-2 justify-content-center justify-content-md-start"
+            >
+              <i class="bi bi-telephone-fill footer-contact-icon"></i>
+              <a href="tel:0800000961">0800-000-961</a>
+            </div>
+            <div
+              class="d-flex align-items-center gap-2 justify-content-center justify-content-md-start"
+            >
+              <i class="bi bi-envelope-fill footer-contact-icon"></i>
+              <a href="mailto:service@cooldrink.tw">service@cooldrink.tw</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右邊：LINE / IG -->
+        <div class="col-md-5">
+          <div
+            class="d-flex justify-content-center justify-content-md-end gap-3"
+          >
+            <a
+              href="https://line.me"
+              class="footer-icon-circle"
+              aria-label="LINE"
+            >
+              <i class="bi bi-line"></i>
+            </a>
+            <a
+              href="https://www.instagram.com"
+              class="footer-icon-circle"
+              aria-label="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center small mt-3 footer-copy">
+        清涼一夏飲料店 Copyright © 2025 All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 取餐時間 Modal -->
+  <div class="modal fade" id="timeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content time-modal">
+        <div class="modal-header">
+          <h5 class="modal-title">選擇取餐時間</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="關閉"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div
+            id="timeOptionList"
+            class="list-group time-option-list"
+          ></div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="btnConfirmTime"
+            disabled
+          >
+            確認
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 線上點餐公告事項 Modal -->
+  <div class="modal fade" id="noticeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content notice-modal">
+        <div class="modal-header">
+          <h5 class="modal-title">線上點餐公告事項</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="關閉"
+          ></button>
+        </div>
+        <div class="modal-body small">
+          <p>為確保您的權益，送出訂單前請先閱讀下列事項：</p>
+          <ul>
+            <li>線上點餐目前僅提供門市自取與指定區域外送服務。</li>
+            <li>實際取餐時間可能依現場狀況略有調整，請以門市通知為準。</li>
+            <li>若單筆訂單金額超過 NT$1000，請先來電與門市確認是否可接單。</li>
+            <li>飲品為現做商品，除商品本身瑕疵，恕不接受退換貨。</li>
+            <li>如需使用自備環保杯，請於備註中註明，並於取餐時主動告知門市人員。</li>
+          </ul>
+          <p class="mb-0">送出訂單代表您已閱讀並同意以上規範。</p>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 飲料介紹 Modal -->
+  <div class="modal fade" id="drinkModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content drink-modal">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="drinkModalTitle">飲品介紹</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="關閉"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-5">
+              <img
+                src=""
+                alt=""
+                class="img-fluid rounded"
+                id="drinkModalImg"
+              />
+            </div>
+            <div class="col-md-7">
+              <p class="mb-1 text-muted" id="drinkModalSubTitle"></p>
+              <p class="mb-2" id="drinkModalPrice"></p>
+              <div class="mb-2">
+                <strong>原料成分：</strong>
+                <ul class="mb-1 small" id="drinkModalIngredients"></ul>
+              </div>
+              <div class="mb-2 small" id="drinkModalCalories"></div>
+              <p id="drinkModalDesc" class="mb-0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
