@@ -8,4 +8,4 @@
 |**使用技術**|HTML、CSS、Bootstrap、JavaScript、DOM 操作、LocalStorage、Bootstrap Modal|
 |**功能特色**|1. 飲料清單自動渲染與搜尋篩選<br>2. 飲料介紹 Modal 彈窗<br>3. 加入購物車／更新數量／刪除項目<br>4. 杯型、甜度、冰塊、價格即時計算<br>5. 自取／外送動態欄位顯示<br>6. 外送區域與門市自動對應<br>7. 取餐時間 Modal 選擇<br>8. 中英語系切換<br>9. 深色／亮色主題切換<br>10. 訂單驗證與錯誤提示<br>11. 頁尾有社群媒體連結|
 |**加分項目**|localStorage、動畫效果、深色模式、RWD、互動功能|
-|**GitHub Pages 網址**| https://charlotte1107.github.io/114_web_midterm_project/|
+|**GitHub Pages 網址**|  https://charlotte1107.github.io/114_web_midterm_project/|
