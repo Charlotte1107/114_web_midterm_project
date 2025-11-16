@@ -106,7 +106,7 @@ const drinks = [
   }
 ];
 
-const cart = []; // { id, name, size, sizeLabel, price, sugar, ice, quantity }
+const cart = []; // { id, name, size, price, sugar, ice, quantity }
 
 // ---- DOM 選取 ----
 const drinkList = document.querySelector("#drinkList");
@@ -130,8 +130,6 @@ const pickupTypeRadios = document.querySelectorAll("input[name='pickupType']");
 const storeSelect = document.querySelector("#storeSelect");
 const deliveryAddressGroup = document.querySelector("#deliveryAddressGroup");
 const deliveryAddressInput = document.querySelector("#deliveryAddress");
-const deliveryAreaGroup = document.querySelector("#deliveryAreaGroup");
-const deliveryAreaSelect = document.querySelector("#deliveryArea");
 
 const storeButtons = document.querySelectorAll(".select-store-btn");
 
@@ -186,7 +184,6 @@ const i18n = {
     notice_link_text: "線上點餐公告事項",
     label_note: "備註",
     btn_submit: "送出訂單",
-    order_tips_title: "訂購小提醒",
     order_tips_1: "請再確認甜度、冰塊與杯型是否正確。",
     order_tips_2: "若需大量訂購或改時，請直接聯繫門市人員。",
     order_tips_3: "實際取餐時間仍會依門市現場狀況調整。",
@@ -194,8 +191,6 @@ const i18n = {
     store_placeholder: "請選擇門市",
     payment_error: "請選擇付款方式。",
     order_info_title: "取餐資訊"
-
-
   },
   en: {
     nav_brand: "Cool Summer Tea",
@@ -225,7 +220,6 @@ const i18n = {
     notice_link_text: "Online Order Notice",
     label_note: "Note",
     btn_submit: "Submit Order",
-    order_tips_title: "Ordering Tips",
     order_tips_1: "Please double-check sugar level, ice level and cup size.",
     order_tips_2: "For bulk orders or time changes, please contact the store staff directly.",
     order_tips_3: "Actual pickup time may vary depending on the store’s situation.",
@@ -233,12 +227,10 @@ const i18n = {
     store_placeholder: "Please choose a store",
     payment_error: "Please select a payment method.",
     order_info_title: "Pickup Info"
-
-
   }
 };
 
-// 門市 / 區域 mapping
+// 門市 / 區域 map（用來知道門市是中區 / 北區 / 西屯）
 const storeDeliveryMap = {
   station: ["central"],
   yizhong: ["north"],
@@ -372,7 +364,7 @@ function initTheme() {
 
 function updateThemeToggleText(isDark) {
   if (!themeToggleBtn) return;
-  themeToggleBtn.textContent = isDark ? "☀️ 淺色" : "🌙 深色";
+  themeToggleBtn.textContent = isDark ? " 淺色" : " 深色";
 }
 
 // ---- 語系套用 ----
@@ -410,7 +402,8 @@ function applyLang(lang) {
   if (langToggleBtn) {
     langToggleBtn.textContent = currentLang === "en" ? "中" : "EN";
   }
-    // 重新渲染飲料卡片＆購物車，讓按鈕文字跟語系同步
+
+  // 重新渲染飲料卡片＆購物車，讓按鈕文字跟語系同步
   const keyword = searchInput ? searchInput.value.trim() : "";
   const filtered = keyword
     ? drinks.filter((d) => d.name.includes(keyword))
@@ -418,8 +411,6 @@ function applyLang(lang) {
 
   renderDrinkCards(filtered);
   renderCart();
-
-
 }
 
 // ---- 取餐方式切換 ----
@@ -431,16 +422,17 @@ function handlePickupTypeChange() {
 
   if (value === "delivery") {
     if (deliveryAddressGroup) deliveryAddressGroup.classList.remove("d-none");
-    if (deliveryAreaGroup) deliveryAreaGroup.classList.remove("d-none");
-    if (deliveryAddressInput)
+    if (deliveryAddressInput) {
       deliveryAddressInput.setAttribute("required", "required");
-    if (deliveryAreaSelect)
-      deliveryAreaSelect.setAttribute("required", "required");
+      deliveryAddressInput.classList.remove("is-invalid", "is-valid");
+    }
   } else {
     if (deliveryAddressGroup) deliveryAddressGroup.classList.add("d-none");
-    if (deliveryAreaGroup) deliveryAreaGroup.classList.add("d-none");
-    if (deliveryAddressInput) deliveryAddressInput.removeAttribute("required");
-    if (deliveryAreaSelect) deliveryAreaSelect.removeAttribute("required");
+    if (deliveryAddressInput) {
+      deliveryAddressInput.removeAttribute("required");
+      deliveryAddressInput.value = "";
+      deliveryAddressInput.classList.remove("is-invalid", "is-valid");
+    }
   }
 }
 
@@ -481,13 +473,12 @@ function renderDrinkCards(list) {
 
     title.textContent = displayName;
 
-
     const price = document.createElement("p");
     price.className = "card-text mb-2";
     const diff = drink.priceL - drink.priceM;
     price.textContent = `NT$ ${drink.priceM}（大杯 +${diff}）`;
 
-    // 杯型選擇（value 固定用 M / L，比較好計算價錢）
+    // 杯型選擇
     const sizeSelect = document.createElement("select");
     sizeSelect.className = "form-select form-select-sm mb-2";
 
@@ -504,14 +495,12 @@ function renderDrinkCards(list) {
 
     sizeOptions.forEach(({ value, label }) => {
       const opt = document.createElement("option");
-      opt.value = value;      
-      opt.textContent = label; // 顯示文字才是中杯 / 大杯
+      opt.value = value;
+      opt.textContent = label;
       sizeSelect.appendChild(opt);
     });
 
-
-
-    // 甜度選擇（中英對照）
+    // 甜度選擇
     const sugarSelect = document.createElement("select");
     sugarSelect.className = "form-select form-select-sm mb-2";
 
@@ -527,7 +516,7 @@ function renderDrinkCards(list) {
       sugarSelect.appendChild(opt);
     });
 
-    // 冰塊選擇（中英對照）
+    // 冰塊選擇
     const iceSelect = document.createElement("select");
     iceSelect.className = "form-select form-select-sm mb-2";
 
@@ -549,7 +538,6 @@ function renderDrinkCards(list) {
       opt.textContent = label;
       iceSelect.appendChild(opt);
     });
-
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -616,7 +604,6 @@ function openDrinkModal(drink) {
 
 // ---- 加入購物車 ----
 function addToCart(drink, size, sugar, ice) {
-  // size: "M" 或 "L"
   const isLarge = size === "L";
   const unitPrice = isLarge ? drink.priceL : drink.priceM;
 
@@ -634,7 +621,7 @@ function addToCart(drink, size, sugar, ice) {
     cart.push({
       id: drink.id,
       name: drink.name,
-      size,         // 只存 M / L，顯示時再決定文字
+      size,
       price: unitPrice,
       sugar,
       ice,
@@ -643,7 +630,6 @@ function addToCart(drink, size, sugar, ice) {
   }
   renderCart();
 }
-
 
 // ---- 渲染購物車 ----
 function renderCart() {
@@ -665,7 +651,7 @@ function renderCart() {
     const tdName = document.createElement("td");
     tdName.textContent = item.name;
 
-   const tdSize = document.createElement("td");
+    const tdSize = document.createElement("td");
     const isLarge = item.size === "L";
     tdSize.textContent =
       currentLang === "en"
@@ -675,8 +661,6 @@ function renderCart() {
         : isLarge
         ? "大杯"
         : "中杯";
-
-
 
     const tdSugar = document.createElement("td");
     tdSugar.textContent = item.sugar;
@@ -791,16 +775,22 @@ orderForm.addEventListener("submit", (e) => {
   e.preventDefault();
   orderResult.innerHTML = "";
   if (paymentError) paymentError.style.display = "none";
-
+  orderForm.classList.remove("was-validated");
   // 1. 檢查購物車
   if (cart.length === 0) {
     alert(currentLang === "en" ? "Please add at least one drink." : "請先加入至少一杯飲料！");
     return;
   }
 
-  // 2. 內建驗證
-  if (!orderForm.checkValidity()) {
+  // 2. 內建驗證 + 取餐時間檢查
+  const timeValue = pickupTimeSelect ? pickupTimeSelect.value : "";
+  const isFormValid = orderForm.checkValidity();
+
+  if (!isFormValid || !timeValue) {
     orderForm.classList.add("was-validated");
+    if (!timeValue && pickupTimeError) {
+      pickupTimeError.style.display = "block";
+    }
     return;
   }
 
@@ -819,33 +809,62 @@ orderForm.addEventListener("submit", (e) => {
     return;
   }
 
-
-  // 4. 外送距離檢查（只有選外送時）
+  // 4. 外送地址內容檢查（只有選外送時）
   const pickupType = orderForm.querySelector(
     "input[name='pickupType']:checked"
   )?.value;
 
   const storeValue = storeSelect ? storeSelect.value : "";
-  const areaValue = deliveryAreaSelect ? deliveryAreaSelect.value : "";
 
-  // 4-1. 外送地址內容檢查：必須是台中市 + 所選區域
+  // 抓出門市的區域名稱（中區 / 北區 / 西屯區）
+  let districtName = "";
+  if (storeValue) {
+    const allowedAreas = storeDeliveryMap[storeValue] || [];
+    const firstAreaKey = allowedAreas[0];
+    districtName = areaNameMap[firstAreaKey] || "";
+  }
+
   if (pickupType === "delivery") {
     const addr = (deliveryAddressInput ? deliveryAddressInput.value : "").trim();
-    const areaText = areaNameMap[areaValue] || "";
 
     const errorMsg =
       currentLang === "en"
-        ? `Delivery address must be in Taichung City and contain the selected district name (e.g. "Taichung City ${areaText} ...").`
-        : `外送地址僅限台中市，且需包含所選區域名稱（例如：台中市${areaText}…）。`;
+        ? `Since the delivery store is "${storeNameMap[storeValue] || ""}", the delivery address must be in Taichung City and contain the district name "${districtName}" (e.g. "Taichung City ${districtName} ...").`
+        : `您選擇的取餐門市為「${storeNameMap[storeValue] || ""}」，外送地址僅限台中市，且需包含該區名稱（例如：台中市${districtName}…）。`;
+
+    // 重設外送地址的驗證狀態
+    if (deliveryAddressInput) {
+      deliveryAddressInput.classList.remove("is-invalid", "is-valid");
+    }
+    const addrFeedback = deliveryAddressGroup
+      ? deliveryAddressGroup.querySelector(".invalid-feedback")
+      : null;
 
     // 範例：台中市中區、台中市北區、台中市西屯區…
-    if (!addr.startsWith("台中市") || (areaText && !addr.includes(areaText))) {
+    if (!addr.startsWith("台中市") || (districtName && !addr.includes(districtName))) {
+      if (deliveryAddressInput) {
+        deliveryAddressInput.classList.add("is-invalid");
+      }
+      if (addrFeedback) {
+        addrFeedback.textContent = errorMsg;
+      }
       orderResult.innerHTML = `
         <div class="alert alert-danger">
           ${errorMsg}
         </div>
       `;
       return;
+    } else {
+      if (deliveryAddressInput) {
+        deliveryAddressInput.classList.remove("is-invalid");
+        deliveryAddressInput.classList.add("is-valid");
+      }
+      if (addrFeedback) {
+        addrFeedback.textContent =
+          currentLang === "en"
+            ? "Please enter delivery address."
+            : "請輸入外送地址。";
+      }
     }
   }
 
@@ -859,7 +878,6 @@ orderForm.addEventListener("submit", (e) => {
   const storeText = storeNameMap[storeValue] || "";
   const pickupTypeText = pickupType === "delivery" ? "外送上門" : "外帶自取";
   const deliveryAddress = formData.get("deliveryAddress") || "";
-  const deliveryAreaText = areaNameMap[areaValue] || "";
 
   const itemsText = cart
     .map((item) => {
@@ -877,6 +895,7 @@ orderForm.addEventListener("submit", (e) => {
     })
     .join("<br>");
 
+  const deliveryLabel = currentLang === "en" ? "Delivery address" : "外送地址";
 
   orderResult.innerHTML = `
     <div class="alert alert-success">
@@ -886,7 +905,7 @@ orderForm.addEventListener("submit", (e) => {
       聯絡電話：${phone}｜付款方式：${paymentText}<br>
       ${
         pickupType === "delivery"
-          ? `外送區域：${deliveryAreaText} ｜ 外送地址：${deliveryAddress}<br>`
+          ? `${deliveryLabel}：${deliveryAddress}<br>`
           : ""
       }
       <br>
@@ -905,7 +924,7 @@ orderForm.addEventListener("submit", (e) => {
     pickupType,
     store: storeValue,
     deliveryAddress,
-    deliveryArea: areaValue,
+    deliveryArea: districtName,
     createdAt: new Date().toISOString()
   };
   localStorage.setItem("lastOrder", JSON.stringify(orderData));
@@ -918,4 +937,7 @@ orderForm.addEventListener("submit", (e) => {
   if (pickupTimeDisplay) pickupTimeDisplay.value = "";
   selectedTimeValue = "";
   if (btnConfirmTime) btnConfirmTime.disabled = true;
+  if (deliveryAddressInput) {
+    deliveryAddressInput.classList.remove("is-invalid", "is-valid");
+  }
 });
